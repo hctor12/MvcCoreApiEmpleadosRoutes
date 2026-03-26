@@ -1,0 +1,42 @@
+﻿@model List<Empleado>
+
+@{
+    List<string> oficios = (List<string>)ViewData["OFICIOS"];
+}
+
+<h1>Api Empleados Routes</h1>
+
+<form method="post">
+    <label>Seleccione un oficio</label>
+    <select name="oficio" class="form-control">
+        @foreach(string ofi in oficios)
+            {
+                <option value="@ofi">@ofi</option>
+            }
+        </select>
+        <button class="btn btn-warning my-2">Mostrar empleados</button>
+</form>
+
+    @if(Model != null)
+{
+    <table class="table table-info">
+<thead>
+    <tr>
+        <th>Apellido</th>
+        <th>oficio</th>
+        <th>Salario</th>
+        <th></th>
+    </tr>
+</thead>
+<tbody>
+@foreach (Empleado empleado in Model){
+    <tr>
+        <td>@empleado.Apellido</td>
+        <td>@empleado.Oficio</td>
+        <td>@empleado.Salario €</td>
+        <td></td>
+    </tr>
+            }
+    </tbody>
+</table>
+}
